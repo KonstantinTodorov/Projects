@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Дискусии</title>
+    <style>
+        /* General Page Style */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin: 20px 0;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 20px auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .comment-section {
+            margin-top: 20px;
+        }
+
+        .comment {
+            background: #f9f9f9;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            word-wrap: break-word;
+        }
+
+        .username {
+            font-weight: bold;
+            color: #007BFF;
+        }
+
+        .comment-input {
+            display: flex;
+            flex-direction: column;
+            margin-top: 10px;
+        }
+
+        .comment-input textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            resize: none;
+            font-size: 16px;
+        }
+
+        .comment-input button {
+            margin-top: 10px;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            background: #007BFF;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .comment-input button:hover {
+            background: #0056b3;
+        }
+
+        .admin-button {
+            display: none; /* Hidden by default */
+            background-color: red;
+            color: white;
+            margin: 20px auto;
+            display: block;
+            width: 100%;
+            text-align: center;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .admin-button:hover {
+            background-color: darkred;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 600px) {
+            .container {
+                margin: 10px;
+                padding: 15px;
+            }
+
+            .comment-input textarea {
+                font-size: 14px;
+                padding: 8px;
+            }
+
+            .comment-input button {
+                font-size: 14px;
+                padding: 8px;
+            }
+
+            .admin-button {
+                font-size: 14px;
+                padding: 8px;
+            }
+
+            .comment {
+                padding: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Дискусии</h1>
+    <div class="container">
+        <div class="comment-input">
+            <textarea id="commentBox" rows="4" placeholder="Напишете коментар..."></textarea>
+            <button onclick="addComment()">Добавяне на коментар</button>
+        </div>
+        <div class="comment-section" id="commentSection">
+            <!-- Comments will be dynamically added here -->
+        </div>
+        <button class="admin-button" id="clearCommentsButton" onclick="clearComments()">Изчисти всички коментари</button>
+    </div>
+
+    <script>
+        function loadComments() {
+            const comments = JSON.parse(localStorage.getItem("comments")) || [];
+            const commentSection = document.getElementById("commentSection");
+            commentSection.innerHTML = ""; // Clear previous comments
+    
+            comments.forEach(comment => {
+                addCommentToDOM(comment.user, comment.text);
+            });
+        }
+    
+        function addComment() {
+            const commentBox = document.getElementById("commentBox");
+            const commentText = commentBox.value.trim();
+            const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+    
+            if (!currentUser) {
+                alert("Трябва да влезете в системата, за да добавите коментар.");
+                return;
+            }
+    
+            if (commentText === "") {
+                alert("Коментарът не може да бъде празен.");
+                return;
+            }
+    
+            const comments = JSON.parse(localStorage.getItem("comments")) || [];
+            const newComment = {
+                user: currentUser.username, // Ensure correct username is used
+                text: commentText,
+            };
+            comments.push(newComment);
+    
+            localStorage.setItem("comments", JSON.stringify(comments));
+            commentBox.value = "";
+            addCommentToDOM(newComment.user, newComment.text); // Use new comment data
+        }
+    
+        function addCommentToDOM(username, text) {
+            const commentSection = document.getElementById("commentSection");
+    
+            const commentDiv = document.createElement("div");
+            commentDiv.className = "comment";
+            commentDiv.innerHTML = `<span class="username">${username}:</span> ${text}`;
+            commentSection.appendChild(commentDiv); // Add the new comment below the box
+        }
+    
+        function clearComments() {
+            const confirmation = confirm("Сигурни ли сте, че искате да изчистите всички коментари?");
+            if (confirmation) {
+                localStorage.removeItem("comments");
+                loadComments();
+                alert("Всички коментари са изчистени успешно!");
+            }
+        }
+    
+        document.addEventListener("DOMContentLoaded", () => {
+            const clearCommentsButton = document.getElementById("clearCommentsButton");
+            const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+    
+            // Admin check
+            if (currentUser && currentUser.username === "admin" && currentUser.password === "1234") {
+                clearCommentsButton.style.display = "block";
+            } else {
+                clearCommentsButton.style.display = "none";
+            }
+    
+            loadComments();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log In</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 0;
+        }
+
+        .login-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background: linear-gradient(to bottom, #007BFF, #0056b3);
+            color: white;
+        }
+
+        .login-section h1 {
+            margin-bottom: 20px;
+            font-size: 2em;
+            text-transform: uppercase;
+        }
+
+        form {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        form label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        form input {
+            width: calc(100% - 20px);
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        form button {
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        form button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <section class="login-section">
+        <h1>Вход</h1>
+        <form id="loginForm">
+            <label for="username">Потребителско име:</label>
+            <input type="text" id="username" name="username" required>
+            <label for="password">Парола:</label>
+            <input type="password" id="password" name="password" required>
+            <button type="submit">Вход</button>
+        </form>
+    </section>
+
+    <script>
+        // Prepopulate admin user in localStorage
+        const users = JSON.parse(localStorage.getItem('users')) || [];
+        const adminExists = users.some(user => user.username === 'admin');
+
+        if (!adminExists) {
+            users.push({ username: 'admin', password: '1234' });
+            localStorage.setItem('users', JSON.stringify(users));
+        }
+
+        document.getElementById("loginForm").addEventListener("submit", (e) => {
+            e.preventDefault();
+
+            // Get user inputs
+            const username = document.getElementById("username").value.trim();
+            const password = document.getElementById("password").value.trim();
+
+            // Retrieve users from localStorage
+            const users = JSON.parse(localStorage.getItem("users")) || [];
+            const user = users.find((user) => user.username === username && user.password === password);
+
+            if (user) {
+                alert("Успешно влязохте!");
+                localStorage.setItem("isLoggedIn", "true");
+                localStorage.setItem("currentUser", JSON.stringify(user)); // Store full user object
+                window.location.href = "index.html"; // Redirect to main page
+            } else {
+                alert("Невалидно потребителско име или парола. Опитайте отново.");
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events Library</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f9;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            padding: 20px;
+        }
+
+        .event-category {
+            margin: 20px;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .event-category h2 {
+            color: #0056b3;
+        }
+
+        .event-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .event-list li {
+            margin: 10px 0;
+            padding: 10px;
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .event-category {
+                margin: 10px;
+                padding: 15px;
+            }
+
+            .event-list li {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Events Library</h1>
+
+    <div class="event-category">
+        <h2>Sports Events</h2>
+        <ul class="event-list">
+            <li>Football Match - Sofia, 2025-01-15</li>
+            <li>Marathon - Plovdiv, 2025-02-10</li>
+            <li>Basketball Tournament - Varna, 2025-03-05</li>
+            <li>Volleyball Championship - Burgas, 2025-04-12</li>
+            <li>Mountain Biking - Bansko, 2025-05-20</li>
+            <!-- Additional Sports Events -->
+            <li>Running Race - Sofia, 2025-06-15</li>
+            <li>Swimming Competition - Varna, 2025-07-22</li>
+            <li>Table Tennis Finals - Plovdiv, 2025-08-18</li>
+            <li>Chess Tournament - Ruse, 2025-09-05</li>
+            <li>Karate Championship - Stara Zagora, 2025-10-10</li>
+            <li>Crossfit Games - Sofia, 2025-11-25</li>
+            <li>Rowing Regatta - Burgas, 2025-12-15</li>
+            <li>Horse Riding Show - Varna, 2026-01-30</li>
+            <li>Parkour Challenge - Plovdiv, 2026-02-14</li>
+            <li>Rock Climbing Contest - Veliko Tarnovo, 2026-03-08</li>
+            <li>Ice Skating Gala - Sofia, 2026-04-19</li>
+        </ul>
+    </div>
+
+    <div class="event-category">
+        <h2>Music Events</h2>
+        <ul class="event-list">
+            <li>Rock Concert - Sofia, 2025-02-14</li>
+            <li>Jazz Festival - Varna, 2025-03-20</li>
+            <li>Classical Music Night - Plovdiv, 2025-04-25</li>
+            <li>Pop Music Awards - Sofia, 2025-06-30</li>
+            <li>Electronic Music Festival - Burgas, 2025-07-10</li>
+            <!-- Additional Music Events -->
+            <li>Opera Night - Veliko Tarnovo, 2025-08-12</li>
+            <li>Indie Music Show - Sofia, 2025-09-18</li>
+            <li>Folk Dance Gala - Plovdiv, 2025-10-22</li>
+            <li>Piano Recital - Ruse, 2025-11-15</li>
+            <li>Violin Concert - Sofia, 2025-12-05</li>
+            <li>Choir Performance - Varna, 2026-01-10</li>
+            <li>Blues Night - Burgas, 2026-02-25</li>
+            <li>Acoustic Guitar Show - Plovdiv, 2026-03-18</li>
+            <li>Synthwave Party - Sofia, 2026-04-05</li>
+            <li>Orchestra Symphony - Veliko Tarnovo, 2026-05-12</li>
+            <li>Open Air Karaoke - Varna, 2026-06-15</li>
+        </ul>
+    </div>
+
+    <div class="event-category">
+        <h2>Cultural Events</h2>
+        <ul class="event-list">
+            <li>Art Exhibition - Sofia, 2025-01-10</li>
+            <li>History Tour - Plovdiv, 2025-02-15</li>
+            <li>Theater Play - Varna, 2025-03-20</li>
+            <li>Film Festival - Burgas, 2025-04-25</li>
+            <li>Book Fair - Sofia, 2025-05-30</li>
+            <!-- Additional Cultural Events -->
+            <li>Photography Workshop - Plovdiv, 2025-06-22</li>
+            <li>Pottery Class - Veliko Tarnovo, 2025-07-15</li>
+            <li>Folklore Festival - Ruse, 2025-08-10</li>
+            <li>Modern Art Display - Sofia, 2025-09-05</li>
+            <li>Historical Drama - Varna, 2025-10-08</li>
+            <li>Literary Evening - Burgas, 2025-11-18</li>
+            <li>Documentary Screening - Plovdiv, 2025-12-20</li>
+            <li>Calligraphy Workshop - Sofia, 2026-01-14</li>
+            <li>Local Crafts Market - Veliko Tarnovo, 2026-02-22</li>
+            <li>Poetry Reading - Ruse, 2026-03-09</li>
+            <li>Traditional Dance - Varna, 2026-04-01</li>
+        </ul>
+    </div>
+
+    <div class="event-category">
+        <h2>Educational Events</h2>
+        <ul class="event-list">
+            <li>Science Fair - Sofia, 2025-02-01</li>
+            <li>Tech Conference - Plovdiv, 2025-03-10</li>
+            <li>Math Olympiad - Varna, 2025-04-15</li>
+            <li>Language Workshop - Burgas, 2025-05-22</li>
+            <li>Programming Hackathon - Sofia, 2025-06-18</li>
+            <!-- Additional Educational Events -->
+            <li>Robotics Camp - Veliko Tarnovo, 2025-07-12</li>
+            <li>Environmental Seminar - Ruse, 2025-08-19</li>
+            <li>Physics Lecture - Plovdiv, 2025-09-15</li>
+            <li>AI Workshop - Sofia, 2025-10-05</li>
+            <li>Chemistry Experimentation - Varna, 2025-11-22</li>
+            <li>Entrepreneurship Meetup - Burgas, 2025-12-01</li>
+            <li>Astronomy Night - Veliko Tarnovo, 2026-01-16</li>
+            <li>Creative Writing - Ruse, 2026-02-27</li>
+            <li>Medical Innovations - Sofia, 2026-03-14</li>
+            <li>Psychology Session - Plovdiv, 2026-04-07</li>
+            <li>Quantum Mechanics Talk - Varna, 2026-05-23</li>
+        </ul>
+    </div>
+</body>
+</html>

@@ -1,0 +1,104 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+.section1{
+    background-image:linear-gradient(rgba(4,9,30,0.7), rgba(4,9,30,0.7)), url(images/back.webp);
+    background-repeat: no-repeat;
+    background-size: 210vh;
+}
+.navbar{
+    color: white;
+    
+}
+.nav-links{
+    flex: 1;
+    text-align: center;
+}
+.nav-links ul li{
+    list-style: none;
+    display: inline-block;
+    padding: 8px 12px;
+    position: relative;
+    margin-right: 30px;
+}
+.nav-links ul li a{
+    color: #fff;
+    text-decoration: none;
+    font-size: 30px;
+}
+.nav-links ul li::after{
+    content: '';
+    width: 0%;
+    height: 2px;
+    background: #f44336;
+    display: block;
+    margin: auto;
+    transition: 0.5s;
+}
+.nav-links ul li:hover::after{
+    width: 100%;
+}
+#map {
+    height: 500px; /* Adjust height as needed */
+    width: 100%;   /* Full width */
+}
+.popup-content {
+    text-align: center;
+    font-family: Arial, sans-serif;
+}
+.popup-content h3 {
+    margin: 0;
+}
+.popup-content button {
+    margin: 5px;
+    padding: 8px 12px;
+    border: none;
+    background-color: #007BFF;
+    color: white;
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 14px;
+}
+.popup-content button:hover {
+    background-color: #0056b3;
+}
+.centro{
+    margin-top: 50px;
+    text-align: center;
+    font-size: 50px;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+.p1{
+    text-align: center;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    font-size: 20px;
+}g
+.h3-1{
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+.row{
+    margin-top: 5%;
+    display: flex;
+    justify-content: space-between;
+}
+.course-make{
+    flex-basis: 31%;
+    background: #fff3f3;
+    border-radius: 10px;
+    margin-bottom: 5%;
+    padding: 20px 12px;
+    box-sizing: border-box;
+    transition: 0.5s;
+}
+h3{
+    text-align: center;
+    font-weight: 600;
+    margin: 10px;
+}
+p{
+    text-align: center;
+}
+.course-make:hover{
+    box-shadow: 0 0 20px 0px rgba(0,0,0,0.2);
+}

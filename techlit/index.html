@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proekt</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <style>
+        /* General Styles */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+    
+        .section1 {
+            position: relative;
+            background: linear-gradient(to bottom, #007BFF, #0056b3);
+            padding: 20px;
+            color: white;
+            text-align: center;
+        }
+    
+        .navbar ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            padding: 0;
+        }
+    
+        .navbar ul li {
+            margin: 0 15px;
+        }
+    
+        .navbar ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+        }
+    
+        .navbar ul li a:hover {
+            text-decoration: underline;
+        }
+    
+        .map {
+            height: 400px;
+        }
+    
+        #map {
+            height: 100%;
+        }
+    
+        .section2 {
+            padding: 20px;
+            background-color: #f4f4f9;
+            text-align: center;
+        }
+    
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+    
+        .course-make {
+            background: white;
+            margin: 15px;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            max-width: 300px;
+            flex: 1;
+        }
+    
+        /* Login and Buttons */
+        .login-container {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+    
+        .login-box, .signin-box, .logout-box {
+            background-color: #007BFF;
+            padding: 10px 15px;
+            border-radius: 5px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+    
+        .login-link, .signin-link, .logout-button {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            border: none;
+            background: none;
+            cursor: pointer;
+        }
+    
+        .login-link:hover, .signin-link:hover, .logout-button:hover {
+            text-decoration: underline;
+        }
+    
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .navbar ul {
+                flex-direction: column;
+                align-items: center;
+            }
+    
+            .navbar ul li {
+                margin: 10px 0;
+            }
+    
+            .login-container {
+                flex-direction: column;
+                top: 10px;
+                right: 10px;
+            }
+    
+            .map {
+                height: 300px;
+            }
+    
+            .row {
+                flex-direction: column;
+            }
+    
+            .course-make {
+                max-width: 90%;
+            }
+    
+            /* Add this section to make the login button smaller */
+            .login-box, .signin-box, .logout-box {
+                padding: 5px 10px; /* Adjust button size */
+                font-size: 14px;  /* Make font smaller */
+            }
+        }
+    </style>
+</head>
+<body>
+    <section class="section1">
+        <div class="nav-links" id="navLinks">
+            <i class="fa fa-times" onclick="hideMenu()"></i>
+            <nav class="navbar">
+                <ul>
+                    <li><a href="index.html">НАЧАЛО</a></li>
+                    <li><a href="events-library.html">СЪБИТИЯ</a></li>
+                    <li><a href="organisation.html">ОРГАНИЗИРАЙ</a></li>
+                    <li><a href="discussions.html">ДИСКУСИИ</a></li>
+                    <li><a href="">ПОВЕЧЕ</a></li>
+                </ul>
+            </nav>
+        </div>
+        <i class="fa fa-bars" onclick="showMenu()"></i>
+
+        <!-- Login and Sign In Buttons -->
+        <div class="login-container">
+            <div class="login-box" id="loginBox">
+                <a href="login.html" class="login-link">Вход</a>
+            </div>
+            <div class="signin-box" id="signinBox">
+                <a href="signin.html" class="signin-link">Регистрация</a>
+            </div>
+            <div class="logout-box" id="logoutBox" style="display: none;">
+                <button onclick="handleLogout()" class="logout-button">Изход</button>
+                <span id="welcomeMessage" style="color: white; margin-left: 10px;">Успешно влязохте</span>
+            </div>
+        </div>
+
+        <script>
+            document.addEventListener("DOMContentLoaded", () => {
+                const loginBox = document.getElementById("loginBox");
+                const signinBox = document.getElementById("signinBox");
+                const logoutBox = document.getElementById("logoutBox");
+                const welcomeMessage = document.getElementById("welcomeMessage");
+
+                const isLoggedIn = localStorage.getItem("isLoggedIn");
+
+                if (isLoggedIn === "true") {
+                    loginBox.style.display = "none";
+                    signinBox.style.display = "none";
+                    logoutBox.style.display = "flex"; // Show logout box
+                    welcomeMessage.style.display = "inline-block"; // Show success message
+                }
+            });
+
+            function handleLogout() {
+                localStorage.removeItem("isLoggedIn");
+                alert("Излязохте успешно!");
+                location.reload();
+            }
+        </script>
+    </section>
+    <section class="map">
+        <div id="map"></div>
+        <script>
+            const map = L.map('map').setView([42.6977, 23.3219], 7);
+
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                maxZoom: 19,
+                attribution: '© OpenStreetMap contributors'
+            }).addTo(map);
+
+            const createPopupContent = (city) => `
+                <div class="popup-content">
+                    <h3>${city}</h3>
+                    <p><b>Предстоящи събития</b></p>
+                    <button onclick="location.href='events.html'">View Events</button>
+                    <p><b>Организирай събитие</b></p>
+                    <button onclick="location.href='organize.html'">Add Event</button>
+                </div>
+            `;
+
+            const markers = [
+                { name: "София", coords: [42.6977, 23.3219] },
+                { name: "Пловдив", coords: [42.1354, 24.7453] },
+                { name: "Варна", coords: [43.2141, 27.9147] },
+                { name: "Бургас", coords: [42.5048, 27.4626] },
+                { name: "Русе", coords: [43.8356, 25.9657] },
+                { name: "Велико Търново", coords: [43.0812, 25.6297] },
+                { name: "Видин", coords: [43.9962, 22.8721] },
+                { name: "Ямбол", coords: [42.4846, 26.5039] },
+                { name: "Габрово", coords: [42.8749, 25.3349] }
+            ];
+
+            markers.forEach(marker => {
+                L.marker(marker.coords)
+                    .addTo(map)
+                    .bindPopup(createPopupContent(marker.name));
+            });
+        </script>
+    </section>
+    <section class="section2">
+        <h1 class="centro">Повече за проекта:</h1>
+        <p class="p1">Ето малко повече за проекта!</p>
+        <div class="row">
+            <div class="course-make">
+                <h3>Организирай събитие</h3>
+                <p>Сайтът предоставя възможност за организиране на различни събития в големи градове в България, спрямо различни интересни тематики.</p>
+            </div>
+            <div class="course-make">
+                <h3>Организирани събития</h3>
+                <p>В сайта можеш да намериш разнообразие от всякакви събития, определени от различните интереси спрямо, които търсиш.</p>
+            </div>
+            <div class="course-make">
+                <h3>Обогати познанията си</h3>
+                <p>Забавлявай се докато развиваш мисленето и идеите си в различни научни събития, които намериш на сайта (пример: философски семинар).</p>
+            </div>
+            <div class="course-make">
+                <h3>Опознай повече хора</h3>
+                <p>Събитията предоставят възможността да се срещаш и запознаваш с различни, интересни хора.</p>
+            </div>
+    </section>
+</body>
+</html>

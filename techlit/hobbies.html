@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Хобита</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f9;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            padding: 20px;
+        }
+
+        .event-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .event-card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            text-align: center;
+        }
+
+        .event-card h3 {
+            margin: 10px 0;
+            color: #007BFF;
+        }
+
+        .event-card p {
+            margin: 5px 0;
+            color: #555;
+        }
+
+        .event-card span {
+            display: inline-block;
+            margin-top: 10px;
+            font-size: 14px;
+            color: #999;
+        }
+
+        /* Responsive design */
+        @media (max-width: 600px) {
+            .event-card {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Събития - Хобита</h1>
+    <div class="event-container" id="eventContainer"></div>
+
+    <script>
+        // Sample dataset from another website for hobbies
+        const sampleHobbyEvents = [
+            {"name": "Workshop: Handmade Jewelry", "city": "Sofia", "date": "2025-02-15"},
+            {"name": "Pottery Class", "city": "Plovdiv", "date": "2025-03-01"},
+            {"name": "Painting Session", "city": "Varna", "date": "2025-03-10"},
+            {"name": "Photography Walk", "city": "Burgas", "date": "2025-04-05"},
+            {"name": "Calligraphy Workshop", "city": "Ruse", "date": "2025-04-20"},
+            {"name": "Craft Fair", "city": "Veliko Tarnovo", "date": "2025-05-01"},
+            {"name": "Knitting Meetup", "city": "Vidin", "date": "2025-05-15"},
+            {"name": "Gardening Tips Seminar", "city": "Yambol", "date": "2025-06-05"},
+            {"name": "Scrapbooking Evening", "city": "Gabrovo", "date": "2025-06-20"},
+            {"name": "DIY Furniture Workshop", "city": "Sofia", "date": "2025-07-01"}
+        ];
+
+        // Load events from localStorage
+        const localStorageEvents = JSON.parse(localStorage.getItem('events')) || [];
+
+        // Filter events related to hobbies
+        const hobbyEvents = localStorageEvents.filter(event => event.interest === "хобита");
+
+        // Combine sample events and localStorage events
+        const allHobbyEvents = [...sampleHobbyEvents, ...hobbyEvents];
+
+        // Display events
+        const eventContainer = document.getElementById('eventContainer');
+        allHobbyEvents.forEach(event => {
+            const eventCard = document.createElement('div');
+            eventCard.className = 'event-card';
+            eventCard.innerHTML = `
+                <h3>${event.name}</h3>
+                <p>Град: ${event.city}</p>
+                <p>Дата: ${event.date}</p>
+                <span>Категория: Хобита</span>
+            `;
+            eventContainer.appendChild(eventCard);
+        });
+    </script>
+</body>
+</html>

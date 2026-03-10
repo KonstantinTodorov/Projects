@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 0;
+        }
+
+        .signup-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background: linear-gradient(to bottom, #007BFF, #0056b3);
+            color: white;
+        }
+
+        .signup-section h1 {
+            margin-bottom: 20px;
+            font-size: 2em;
+            text-transform: uppercase;
+        }
+
+        form {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        form label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        form input {
+            width: calc(100% - 20px);
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        form button {
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        form button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <section class="signup-section">
+        <h1>Регистрация</h1>
+        <form id="signupForm">
+            <label for="username">Потребителско име:</label>
+            <input type="text" id="username" name="username" required>
+            <label for="password">Парола:</label>
+            <input type="password" id="password" name="password" required>
+            <label for="confirmPassword">Потвърдете паролата:</label>
+            <input type="password" id="confirmPassword" name="confirmPassword" required>
+            <button type="submit">Регистрация</button>
+        </form>
+    </section>
+
+    <script>
+        document.getElementById("signupForm").addEventListener("submit", (e) => {
+            e.preventDefault();
+
+            // Get user inputs
+            const username = document.getElementById("username").value.trim();
+            const password = document.getElementById("password").value.trim();
+            const confirmPassword = document.getElementById("confirmPassword").value.trim();
+
+            // Check if passwords match
+            if (password !== confirmPassword) {
+                alert("Паролите не съвпадат. Моля, опитайте отново.");
+                return;
+            }
+
+            // Retrieve existing users from localStorage
+            const users = JSON.parse(localStorage.getItem("users")) || [];
+            const userExists = users.some((user) => user.username === username);
+
+            if (userExists) {
+                alert("Потребителското име вече съществува. Моля, изберете друго.");
+            } else {
+                // Add the new user
+                users.push({ username, password });
+                localStorage.setItem("users", JSON.stringify(users));
+                alert("Регистрацията е успешна! Моля, влезте.");
+                window.location.href = "login.html"; // Redirect to login page
+            }
+        });
+    </script>
+</body>
+</html>

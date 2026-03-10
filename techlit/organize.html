@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organize an Event</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f9;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            padding: 20px;
+        }
+
+        form {
+            max-width: 400px;
+            margin: 20px auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        input, select, textarea, button {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        button {
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <h1>Организирай събитие</h1>
+    <form id="organizeEventForm">
+        <label for="eventName">Име на събитието:</label>
+        <input type="text" id="eventName" name="eventName" required>
+
+        <label for="eventCity">Изберете град:</label>
+        <select id="eventCity" name="eventCity" required>
+            <option value="">--Изберете град--</option>
+            <option value="София">София</option>
+            <option value="Пловдив">Пловдив</option>
+            <option value="Варна">Варна</option>
+            <option value="Бургас">Бургас</option>
+            <option value="Русе">Русе</option>
+            <option value="Велико Търново">Велико Търново</option>
+            <option value="Видин">Видин</option>
+            <option value="Ямбол">Ямбол</option>
+            <option value="Габрово">Габрово</option>
+        </select>
+
+        <label for="eventInterest">Изберете интерес:</label>
+        <select id="eventInterest" name="eventInterest" required>
+            <option value="">--Изберете интерес--</option>
+            <option value="спортни">Спортни</option>
+            <option value="забавление">Забавление</option>
+            <option value="хобита">Хобита</option>
+            <option value="готвене">Готвене</option>
+            <option value="музика">Музика</option>
+            <option value="технологии">Технологии</option>
+            <option value="изкуство">Изкуство</option>
+            <option value="образование">Образование</option>
+            <option value="здраве">Здраве</option>
+            <option value="пътуване">Пътуване</option>
+            <option value="природа">Природа</option>
+            <option value="фитнес">Фитнес</option>
+        </select>
+
+        <label for="eventDate">Избери дата:</label>
+        <input type="date" id="eventDate" name="eventDate" required>
+
+        <label for="eventDescription">Описание:</label>
+        <textarea id="eventDescription" name="eventDescription" rows="4" placeholder="Кратко описание на събитието..." required></textarea>
+
+        <button type="submit">Добави събитие</button>
+    </form>
+
+    <script>
+        const form = document.getElementById('organizeEventForm');
+    
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+    
+            // Collect event details from the form
+            const eventName = document.getElementById('eventName').value;
+            const eventCity = document.getElementById('eventCity').value;
+            const eventInterest = document.getElementById('eventInterest').value;
+            const eventDate = document.getElementById('eventDate').value;
+            const eventDescription = document.getElementById('eventDescription').value;
+    
+            // Validate inputs
+            if (!eventName || !eventCity || !eventInterest || !eventDate || !eventDescription) {
+                alert('Моля, попълнете всички полета!');
+                return;
+            }
+    
+            // Fetch the existing events from localStorage or create a new array if none exist
+            let events = JSON.parse(localStorage.getItem('events')) || [];
+    
+            // Add the new event to the array
+            events.push({
+                name: eventName,
+                city: eventCity,
+                interest: eventInterest,
+                date: eventDate,
+                description: eventDescription
+            });
+    
+            // Save the updated events array back to localStorage
+            localStorage.setItem('events', JSON.stringify(events));
+    
+            // Confirm the event was added and redirect to the main page
+            alert('Събитието е добавено успешно!');
+            window.location.href = 'events.html';
+        });
+    </script>    
+</body>
+</html>

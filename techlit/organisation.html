@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Организация</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f9;
+            overflow-x: hidden;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            padding: 20px;
+            margin-top: 50px;
+            animation: fadeInDown 1.5s ease-out;
+        }
+
+        p {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 10px;
+            font-size: 18px;
+            line-height: 1.6;
+            color: #555;
+            animation: fadeIn 2s ease-out;
+        }
+
+        .button-container {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .button-container a {
+            display: inline-block;
+            padding: 15px 30px;
+            font-size: 18px;
+            color: white;
+            background-color: #007BFF;
+            border: none;
+            border-radius: 8px;
+            text-decoration: none;
+            text-align: center;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            animation: fadeInUp 2.5s ease-out;
+        }
+
+        .button-container a:hover {
+            background-color: #0056b3;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 24px;
+            }
+
+            p {
+                font-size: 16px;
+                padding: 10px;
+            }
+
+            .button-container a {
+                font-size: 16px;
+                padding: 12px 20px;
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Добре дошли в уебсайта</h1>
+    <p>
+        Този уебсайт е създаден, за да ви помогне да организирате и откривате събития от всякакъв тип. 
+        Независимо дали търсите спортни събития, културни изяви, образователни семинари или забавни мероприятия, 
+        тук ще намерите всичко, което ви интересува. Нашата цел е да направим процеса на организиране и участие 
+        в събития лесен и достъпен за всеки.
+    </p>
+    <p>
+        За да добавите собствено събитие или да разгледате събитията по интереси, използвайте удобното меню или бутона по-долу.
+        Благодарим ви, че сте част от нашата общност!
+    </p>
+
+    <div class="button-container">
+        <a href="organize.html">Добави събитие</a>
+    </div>
+</body>
+</html>

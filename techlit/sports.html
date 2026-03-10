@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sports Events</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f9;
+        }
+
+        header {
+            background-color: #007BFF;
+            color: white;
+            padding: 15px 20px;
+            text-align: center;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            background: #e9ecef;
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 5px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Sports Events</h1>
+    </header>
+
+    <div class="container">
+        <h2>Upcoming Events</h2>
+        <ul id="eventList">
+            <!-- Events will be loaded here dynamically -->
+        </ul>
+    </div>
+
+    <footer>
+        &copy; 2025 Sports Events. All rights reserved.
+    </footer>
+
+    <script>
+        // Sample JSON data for sports events
+        const sampleEvents = [
+            {"name": "Football Match", "city": "Sofia", "date": "2025-01-15"},
+            {"name": "Marathon", "city": "Plovdiv", "date": "2025-02-10"},
+            {"name": "Basketball Tournament", "city": "Varna", "date": "2025-03-05"}
+        ];
+
+        // Load events into the list
+        const eventList = document.getElementById('eventList');
+        sampleEvents.forEach(event => {
+            const li = document.createElement('li');
+            li.textContent = `${event.name} - ${event.city} - ${event.date}`;
+            eventList.appendChild(li);
+        });
+
+        // Adding events dynamically from localStorage (Organize.html integration)
+        const storedEvents = JSON.parse(localStorage.getItem('events')) || [];
+        storedEvents.forEach(event => {
+            if (event.interest === 'спортни') { // Filtering only sports events
+                const li = document.createElement('li');
+                li.textContent = `${event.name} - ${event.city} - ${event.date}`;
+                eventList.appendChild(li);
+            }
+        });
+    </script>
+</body>
+</html>
